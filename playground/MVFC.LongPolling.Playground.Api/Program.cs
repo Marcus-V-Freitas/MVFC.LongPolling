@@ -8,8 +8,17 @@ builder.Services.AddLongPolling(redis, cfg =>
     cfg.KeyPrefix = "poll";
 });
 
-builder.Services.AddRefitClient<IPaymentApiServices>()
-                .ConfigureHttpClient(c => c.BaseAddress = new Uri(builder.Configuration["PaymentApi:BaseUrl"]!));
+builder.Services.AddRefitGeneratedClient<IPaymentApiServices>(new RefitSettings
+{
+    ContentSerializer = new SystemTextJsonContentSerializer(new JsonSerializerOptions(JsonSerializerDefaults.Web)
+    {
+        TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+        Converters =
+        {
+            new JsonStringEnumConverter(JsonNamingPolicy.CamelCase),
+        },
+    }),
+}).ConfigureHttpClient(c => c.BaseAddress = new Uri(builder.Configuration["PaymentApi:BaseUrl"]!));
 
 var app = builder.Build();
 

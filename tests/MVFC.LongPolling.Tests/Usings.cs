@@ -21,3 +21,5 @@ global using Xunit;
 global using MVFC.LongPolling.Internals;
 global using Microsoft.Extensions.Hosting;
 global using Projects;
+global using System.Text.Json.Serialization;
+global using System.Text.Json.Serialization.Metadata;

@@ -1,9 +1,25 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [2.0.0] - 2026-12-27
+
+### Added
+
+- Added multi-targeting support for `net9.0`, `net10.0`, and `net11.0` in `MVFC.LongPolling`.
+- Added `aspire.config.json` and `Aspire.Hosting.Dotnet` for Aspire AppHost configuration.
+
+### Changed
+
+- Updated default `TargetFramework` in `Directory.Build.props` to `net11.0` for playground and test projects.
+- Migrated `MVFC.LongPolling.Playground.AppHost` from `Aspire.AppHost.Sdk` to `Microsoft.NET.Sdk` with `AddDotnetProject`.
+- Updated NuGet dependencies (`Microsoft.Extensions.*` to `11.0.1`, `Aspire.*` to `17.0.2`, `StackExchange.Redis` to `3.6.0`, `Refit` to `18.2.1`, `MVFC.Aspire.Helpers.Redis` to `15.1.0`, `MVFC.Pack.Analyzers` to `5.0.1`, `MessagePack` to `4.1.2`, `xunit.v3` to `4.0.4`, `FluentAssertions` to `7.0.0`, `MinVer` to `8.0.0`, `YamlDotNet` to `18.1.2`, etc.).
+- Updated `AspireFixture` to use `RestService.ForGenerated<ILongPollingApiService>`, `ValueTask.FromResult<Exception?>(null)` for `ExceptionFactory`, and explicit `SystemTextJsonContentSerializer` configuration.
 
 ---
 
@@ -153,6 +169,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+[2.0.0]: https://github.com/Marcus-V-Freitas/MVFC.LongPolling/compare/v1.1.3...v2.0.0
 [1.1.3]: https://github.com/Marcus-V-Freitas/MVFC.LongPolling/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Marcus-V-Freitas/MVFC.LongPolling/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Marcus-V-Freitas/MVFC.LongPolling/compare/v1.1.0...v1.1.1

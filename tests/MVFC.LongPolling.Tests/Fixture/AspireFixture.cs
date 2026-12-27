@@ -1,4 +1,4 @@
-﻿namespace MVFC.LongPolling.Tests.Fixture;
+namespace MVFC.LongPolling.Tests.Fixture;
 
 public sealed class AspireFixture : IAsyncLifetime
 {
@@ -14,9 +14,17 @@ public sealed class AspireFixture : IAsyncLifetime
         await _appHost.StartAsync().ConfigureAwait(false);
 
         _http = _appHost.CreateHttpClient("api");
-        Api = RestService.For<ILongPollingApiService>(_http, new RefitSettings
+        Api = RestService.ForGenerated<ILongPollingApiService>(_http, new RefitSettings
         {
-            ExceptionFactory = _ => Task.FromResult<Exception?>(null),
+            ExceptionFactory = _ => ValueTask.FromResult<Exception?>(null),
+            ContentSerializer = new SystemTextJsonContentSerializer(new JsonSerializerOptions(JsonSerializerDefaults.Web)
+            {
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+                Converters =
+                {
+                    new JsonStringEnumConverter(JsonNamingPolicy.CamelCase),
+                },
+            })
         });
     }
 

@@ -1,11 +1,11 @@
-﻿# MVFC.LongPolling
+# MVFC.LongPolling
 
 > 🇺🇸 [Read in English](README.md)
 
 [![CI](https://github.com/Marcus-V-Freitas/MVFC.LongPolling/actions/workflows/ci.yml/badge.svg)](https://github.com/Marcus-V-Freitas/MVFC.LongPolling/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/Marcus-V-Freitas/MVFC.LongPolling/branch/main/graph/badge.svg)](https://codecov.io/gh/Marcus-V-Freitas/MVFC.LongPolling)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-![Platform](https://img.shields.io/badge/.NET-9%20%7C%2010-blue)
+![Platform](https://img.shields.io/badge/.NET-9%20%7C%2010%20%7C%2011-blue)
 ![NuGet Version](https://img.shields.io/nuget/v/MVFC.LongPolling)
 ![NuGet Downloads](https://img.shields.io/nuget/dt/MVFC.LongPolling)
 

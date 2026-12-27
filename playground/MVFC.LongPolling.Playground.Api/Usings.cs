@@ -5,3 +5,6 @@ global using MVFC.LongPolling.Services;
 global using MVFC.LongPolling.Playground.Api.Endpoints;
 global using MVFC.LongPolling.Playground.Api.Services;
 global using Refit;
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
+global using System.Text.Json.Serialization.Metadata;
