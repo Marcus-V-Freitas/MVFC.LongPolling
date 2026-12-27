@@ -1,4 +1,4 @@
-﻿name: CI / Publish
+name: CI / Publish
 
 on:
   push:
@@ -24,10 +24,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup .NET 10
+      - name: Setup .NET 9 / 10 / 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: |
+            9.0.x
+            10.0.x
+            11.0.x
       - name: Install Cake
         run: dotnet tool install --global Cake.Tool
 
@@ -79,15 +82,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup .NET 9
+      - name: Setup .NET 9 / 10 / 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "9.0.x"
-
-      - name: Setup .NET 10
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: "10.0.x"
+          dotnet-version: |
+            9.0.x
+            10.0.x
+            11.0.x
       - name: Build e Pack
         run: |
           mkdir -p ./nupkg
