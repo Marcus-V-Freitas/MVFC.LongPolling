@@ -1,16 +1,15 @@
-﻿<Project>
+<Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <AspireVersion>17.0.2</AspireVersion>
+    <NET9Version>10.0.16</NET9Version>
+    <NET11Version>11.0.1</NET11Version>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="MessagePack" Version="4.1.2" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="StackExchange.Redis" Version="3.6.0" />
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Aspire.Hosting.Testing" Version="$(AspireVersion)" />
     <PackageVersion Include="Aspire.Hosting.Dotnet" Version="$(AspireVersion)" />
     <PackageVersion Include="Aspire.Hosting.AppHost" Version="$(AspireVersion)" />
@@ -25,5 +24,17 @@
     <PackageVersion Include="MVFC.Pack.Analyzers" Version="5.0.1" />
     <PackageVersion Include="MinVer" Version="8.0.0" />
     <PackageVersion Include="YamlDotNet" version="18.1.2" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="$(NET9Version)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(NET9Version)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(NET9Version)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'net9.0'">
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="$(NET11Version)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(NET11Version)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(NET11Version)" />
   </ItemGroup>
 </Project>
